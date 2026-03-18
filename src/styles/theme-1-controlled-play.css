@@ -1,0 +1,182 @@
+/* ══════════════════════════════════════════════════════════════════════
+   DIRECTION 1: CONTROLLED PLAY
+   ══════════════════════════════════════════════════════════════════════
+
+   CONCEPT:
+   "Play with rules. Color with intention."
+
+   The most balanced direction. Keeps the warm, premium foundation
+   but introduces stronger, more confident color moments. Color is
+   used sparingly but when it appears, it's full and joyful — not
+   apologetically muted.
+
+   MOOD:
+   HAY furniture catalog × Montessori classroom × Japanese toy design
+   Think: warm wood floors, a few bright objects placed with intention.
+
+   KEY SHIFT FROM CURRENT:
+   - Accents go from 20-35% opacity to full saturation in key moments
+   - Typography adds a rounded display font for hero moments
+   - Cards and buttons get playful color treatments
+   - Background stays warm + neutral = parent-friendly frame
+   - Color appears in "play zones" = kid-inviting content
+
+   PARENT / CHILD BALANCE: 65/35
+   ══════════════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* ─── Foundation ───
+     Slightly warmer than current. Feels like natural birch wood. */
+  --color-warm-white: #FDFBF7;
+  --color-linen: #F6F1EA;
+  --color-cloud: #EFE9E0;
+  --color-milk: #FAF6F0;
+
+  /* ─── Text & Neutrals ───
+     Warm charcoal family — never cold. */
+  --color-ink: #2A2724;
+  --color-ink-light: #3D3935;
+  --color-stone: #7A756E;
+  --color-stone-light: #A39E97;
+  --color-pebble: #C8C2B9;
+
+  /* ─── Borders ─── */
+  --color-border: #E2DCD4;
+  --color-border-light: #EDE8E2;
+
+  /* ─── Primary Accent: Coral ───
+     Warm, energetic, inviting. The "play" color.
+     Used for: primary CTAs, active states, hero accents.
+     MORE saturated than current terracotta — this is the key shift. */
+  --color-coral: #E07B5B;
+  --color-coral-light: #F0B5A0;
+  --color-coral-pale: #FBE8E0;
+
+  /* ─── Secondary Accent: Teal ───
+     Fresh, calming, natural. The "trust" color.
+     Used for: secondary actions, info states, balancing warmth. */
+  --color-teal: #4BA3A3;
+  --color-teal-light: #8ECECE;
+  --color-teal-pale: #DFF0F0;
+
+  /* ─── Tertiary Accent: Sunshine ───
+     Joyful, warm, optimistic. The "highlight" color.
+     Used for: badges, ratings, special callouts. */
+  --color-sunshine: #F0C75E;
+  --color-sunshine-light: #F8E4A8;
+  --color-sunshine-pale: #FDF6E0;
+
+  /* ─── Supporting: Sage ─── */
+  --color-sage: #7DAE7D;
+  --color-sage-pale: #E4F0E4;
+
+  /* ─── Supporting: Lavender ─── */
+  --color-lavender: #9B8EC4;
+  --color-lavender-pale: #EEEAF6;
+
+  /* ─── Typography ─── */
+  --font-display: var(--font-quicksand);
+  --font-body: var(--font-plus-jakarta);
+
+  /* ─── Shadows (warm) ─── */
+  --shadow-xs: 0 1px 2px rgba(42, 39, 36, 0.04);
+  --shadow-sm: 0 2px 8px -2px rgba(42, 39, 36, 0.06);
+  --shadow-md: 0 4px 16px -4px rgba(42, 39, 36, 0.08);
+  --shadow-lg: 0 8px 28px -6px rgba(42, 39, 36, 0.12);
+  --shadow-xl: 0 16px 48px -10px rgba(42, 39, 36, 0.16);
+  --shadow-coral: 0 4px 20px -4px rgba(224, 123, 91, 0.30);
+  --shadow-teal: 0 4px 20px -4px rgba(75, 163, 163, 0.30);
+}
+
+/* ══════════════════════════════════════
+   TYPOGRAPHY
+   ══════════════════════════════════════
+
+   Fonts:
+   - Display: Quicksand (600-700)
+     Rounded, geometric, warm. Feels playful at large sizes
+     without being childish. Professional at smaller sizes.
+
+   - Body: Plus Jakarta Sans (400-600)
+     Keep current — rounded terminals, warm, highly readable.
+
+   KEY CHANGE: Replace Instrument Serif with Quicksand.
+   This single swap removes the "editorial lifestyle" feel
+   and adds approachability without losing quality.
+
+   ── Scale ──
+   Hero:       Quicksand 700, clamp(2.5rem, 5vw, 4rem)
+   Section:    Quicksand 700, clamp(1.75rem, 3.5vw, 2.75rem)
+   Card title: Quicksand 600, text-xl
+   Body:       Plus Jakarta 400, text-base, leading-relaxed
+   Label:      Plus Jakarta 600, text-[11px], tracking-[0.15em], uppercase
+   Button:     Plus Jakarta 600, text-[13px], tracking-wide
+   Caption:    Plus Jakarta 400, text-[12px]
+*/
+
+/* ══════════════════════════════════════
+   COLOR APPLICATION
+   ══════════════════════════════════════
+
+   HERO:
+   - Background: warm-white
+   - Headline: ink (dark)
+   - Accent word: coral (full saturation, not faded)
+   - CTA primary: bg-coral text-white → hover: shadow-coral, translateY(-2px)
+   - CTA secondary: border-border text-ink → hover: bg-ink text-warm-white
+   - Illustration: shapes use coral, teal, sunshine at 50-80% opacity
+
+   CARDS (Product/Blog):
+   - Background: milk (lightest warm)
+   - Border: border-light → hover: border-coral-light
+   - Shadow: none → hover: shadow-lg
+   - Title: ink → hover: coral
+   - Image area: cloud background
+   - Category badge: bg-coral-pale text-coral / bg-teal-pale text-teal
+
+   BUTTONS:
+   - Primary: bg-coral text-white rounded-full → hover: shadow-coral
+   - Secondary: border border-border rounded-full → hover: bg-ink text-warm-white
+   - Ghost: text-stone → hover: text-ink bg-cloud
+   - Accent variations: bg-teal, bg-sunshine (for contextual CTAs)
+
+   SECTIONS:
+   - Alternate: warm-white / linen
+   - Feature sections: can use coral-pale or teal-pale as full-width bg
+   - Dividers: border color or decorative dot patterns
+
+   GAME LIBRARY:
+   - Filter chips: border-border → active: bg-coral text-white
+   - Category cards: each gets a primary color (coral=build, teal=explore,
+     sunshine=imagine, sage=outdoor, lavender=create)
+   - Difficulty dots: filled circles using accent colors
+   - Age badges: bg-{color}-pale text-{color} rounded-full
+*/
+
+/* ══════════════════════════════════════
+   DESIGN PRINCIPLES
+   ══════════════════════════════════════
+
+   1. "NEUTRAL FRAME, COLORFUL CONTENT"
+      - Page structure, nav, footer = neutral warm tones
+      - Content inside cards, interactive elements = where color lives
+      - This keeps the parent-facing shell calm while content pops for kids
+
+   2. "COLOR AT FULL STRENGTH OR NOT AT ALL"
+      - No more 20% opacity accents
+      - When coral appears, it's #E07B5B — confident, warm, present
+      - When it's not needed, stay neutral — don't water it down
+
+   3. "ROUND EVERYTHING"
+      - Cards: rounded-2xl (1rem) minimum
+      - Buttons: rounded-full (pill shape)
+      - Image containers: rounded-xl
+      - Even section transitions: curved clip-paths
+      - Roundness = safety, softness, approachability
+
+   4. "PLAY ZONES"
+      - Certain sections are designated "play zones" where color is abundant
+      - Game library, product gallery, age timeline = high color
+      - Philosophy, about, legal = restrained
+      - This creates a natural rhythm between parent-mode and kid-mode
+*/

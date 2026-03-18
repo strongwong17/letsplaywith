@@ -1,26 +1,624 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ══════════════════════════════════════════════════════════════════
+   LET'S PLAY WITH — Design Token System
+
+   "A world where children are taken seriously,
+    and play is beautifully designed."
+
+   Visual language: Muji warmth × Montessori softness ×
+   Scandinavian restraint × playful architecture.
+
+   Appeals to kids through shape, softness, and gentle motion.
+   Appeals to parents through simplicity, calm, and taste.
+   ══════════════════════════════════════════════════════════════════ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ─── Foundation Surfaces ───
+     Warm canvas tones inspired by natural paper, linen,
+     and unbleached cotton. Never cool white. */
+  --color-parchment: #FAF7F2;
+  --color-parchment-dark: #F0EBE3;
+  --color-oat: #F5F0E8;
+  --color-cream: #FDF9F4;
+  --color-surface: #F3EEE7;
+
+  /* ─── Warm Neutrals ───
+     Every neutral carries warmth — no blue-grays anywhere.
+     From sandy mid-tones to deep charcoal. */
+  --color-sand: #C4A47C;
+  --color-sand-light: #D4C4A8;
+  --color-clay: #A68B6B;
+  --color-charcoal: #1A1816;
+  --color-charcoal-light: #2E2B28;
+  --color-warm-gray: #6B6560;
+  --color-warm-gray-light: #9B9590;
+
+  /* ─── Borders & Dividers ───
+     Soft separators that define without dividing. */
+  --color-border: #E2DCD4;
+  --color-border-soft: #EDE8E2;
+
+  /* ─── Playful Accent Palette ───
+     Muted but present. Each accent evokes natural materials:
+     terracotta (fired clay), sage (garden herbs), sky (open air),
+     mauve (dried petals), ochre (warm sunlight).
+
+     "-soft" variants for backgrounds and subtle fills.
+     Base variants for text, icons, and interactive elements. */
+  --color-terracotta: #C67D5B;
+  --color-terracotta-soft: #D9A08A;
+  --color-sage: #8BA888;
+  --color-sage-soft: #A8C2A5;
+  --color-sky: #7BABC4;
+  --color-sky-soft: #A3C5D6;
+  --color-mauve: #B89BB0;
+  --color-mauve-soft: #CEBAC8;
+  --color-ochre: #D4A854;
+  --color-ochre-soft: #E0C07A;
+
+  /* ─── Extended Soft Tones ───
+     For gentle background washes, decorative fills,
+     and warm highlights. */
+  --color-peach: #E4B09C;
+  --color-blush: #F0D4C8;
+  --color-dusty-yellow: #E6D49E;
+
+  /* ─── Typography ───
+     Instrument Serif: editorial warmth for headlines.
+     Plus Jakarta Sans: rounded, modern, friendly body text. */
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-plus-jakarta);
+
+  /* ─── Shadow Scale ───
+     Warm-tinted shadows. Never cold gray.
+     Shadows use the charcoal base (26,24,22) for consistency. */
+  --shadow-xs: 0 1px 2px 0 rgba(26, 24, 22, 0.04);
+  --shadow-soft: 0 2px 8px -2px rgba(26, 24, 22, 0.06);
+  --shadow-card: 0 4px 16px -4px rgba(26, 24, 22, 0.08);
+  --shadow-lifted: 0 8px 30px -6px rgba(26, 24, 22, 0.12);
+  --shadow-hover: 0 14px 44px -8px rgba(26, 24, 22, 0.15);
+  --shadow-warm: 0 4px 24px -4px rgba(196, 164, 124, 0.18);
+
+  /* ─── Colored Glow Shadows ───
+     For accent-colored interactive elements. */
+  --shadow-glow-terracotta: 0 4px 20px -4px rgba(198, 125, 91, 0.28);
+  --shadow-glow-sage: 0 4px 20px -4px rgba(139, 168, 136, 0.28);
+  --shadow-glow-sky: 0 4px 20px -4px rgba(123, 171, 196, 0.28);
+  --shadow-glow-ochre: 0 4px 20px -4px rgba(212, 168, 84, 0.28);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+/* ══════════════════════════════════════════════════
+   DESIGN SYSTEM VARIABLES
+   Non-color tokens for spacing, timing, and radius.
+   ══════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Timing & Easing ───
+     Soft, organic motion curves. Nothing mechanical. */
+  --ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-gentle: 800ms;
+
+  /* ─── Spacing Scale ───
+     Based on 4px grid. Generous by default.
+     section-gap: vertical rhythm between major sections.
+     content-gap: space within content areas. */
+  --space-section: clamp(6rem, 10vw, 9rem);
+  --space-content: clamp(1.5rem, 3vw, 2rem);
+  --space-card-padding: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* ─── Max Widths ─── */
+  --max-width-page: 1440px;
+  --max-width-content: 720px;
+  --max-width-wide: 1080px;
+}
+
+
+/* ══════════════════════════════════════════════════
+   BASE ELEMENT STYLES
+   ══════════════════════════════════════════════════ */
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-parchment);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: white;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-parchment);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-gray-light);
+}
+
+
+/* ══════════════════════════════════════════════════
+   TYPOGRAPHY SYSTEM
+
+   Hero heading:     font-serif, clamp(2.5rem,5vw,4.5rem), leading-[1.05]
+   Section heading:  font-serif, clamp(2rem,4vw,3.5rem), leading-[1.1]
+   Subheading:       font-serif, text-xl md:text-2xl
+   Body:             font-sans, text-base md:text-lg, leading-relaxed
+   Small body:       font-sans, text-sm, leading-relaxed
+   Label:            font-sans, text-[11px], tracking-[0.2em], uppercase, font-semibold
+   Caption:          font-sans, text-[12px], text-warm-gray-light
+   Button text:      font-sans, text-[13px], tracking-wide, uppercase, font-semibold
+   ══════════════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════════════
+   INTERACTION PATTERNS
+   ══════════════════════════════════════════════════ */
+
+/* ─── Link underline animation ─── */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-charcoal);
+  transition: width 0.4s var(--ease-soft);
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ─── Focus ring — warm sand glow ─── */
+.focus-warm:focus {
+  outline: none;
+  border-color: var(--color-sand);
+  box-shadow: 0 0 0 3px rgba(196, 164, 124, 0.15);
+}
+
+/* ─── Focus visible for keyboard navigation ─── */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-sand);
+  outline-offset: 2px;
+}
+
+
+/* ══════════════════════════════════════════════════
+   DECORATIVE ELEMENTS
+   Subtle brand decoration — dots, grids, curves.
+   ══════════════════════════════════════════════════ */
+
+/* ─── Dot grid pattern background ─── */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    var(--color-border) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* ─── Soft dot grid (lighter) ─── */
+.bg-dot-grid-soft {
+  background-image: radial-gradient(
+    circle,
+    var(--color-border-soft) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 20px 20px;
+}
+
+/* ─── Curved section divider (place on parent section) ─── */
+.section-curve-bottom {
+  position: relative;
+}
+.section-curve-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 48px;
+  background: inherit;
+  clip-path: ellipse(55% 100% at 50% 100%);
+  pointer-events: none;
+}
+
+/* ─── Soft gradient fade (bottom of containers) ─── */
+.fade-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--color-parchment), transparent);
+  pointer-events: none;
+}
+
+
+/* ══════════════════════════════════════════════════
+   COMPONENT PATTERNS
+   Reusable CSS classes for consistent styling.
+   Use alongside Tailwind utilities.
+   ══════════════════════════════════════════════════ */
+
+/* ─── Cards ───
+   .card-base:     bordered card with hover lift + shadow
+   .card-soft:     borderless card on cream, subtle hover
+   .card-accent:   soft accent-tinted background card */
+
+.card-base {
+  background: var(--color-parchment);
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  transition: all 500ms var(--ease-soft);
+}
+.card-base:hover {
+  border-color: var(--color-sand-light);
+  box-shadow: var(--shadow-lifted);
+  transform: translateY(-4px);
+}
+
+.card-soft {
+  background: var(--color-cream);
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  transition: all 500ms var(--ease-soft);
+}
+.card-soft:hover {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+/* ─── Buttons ───
+   .btn-primary:    dark charcoal pill, light text
+   .btn-outline:    bordered pill, inverts on hover
+   .btn-accent:     colored pill (set bg via inline style or accent class)
+   .btn-ghost:      text-only, subtle bg on hover */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  background: var(--color-charcoal);
+  color: var(--color-parchment);
+  transition: all 300ms var(--ease-soft);
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: var(--color-charcoal-light);
+  box-shadow: var(--shadow-lifted);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.875rem 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-border);
+  transition: all 300ms var(--ease-soft);
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background: var(--color-charcoal);
+  color: var(--color-parchment);
+  border-color: var(--color-charcoal);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--color-warm-gray);
+  transition: all 300ms var(--ease-soft);
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  color: var(--color-charcoal);
+  background: var(--color-surface);
+}
+
+/* ─── Filter Chips ───
+   .chip:          bordered pill for tag/filter selection
+   .chip-active:   selected state */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  color: var(--color-warm-gray);
+  transition: all 300ms var(--ease-soft);
+  cursor: pointer;
+}
+.chip:hover {
+  border-color: var(--color-charcoal);
+  color: var(--color-charcoal);
+}
+.chip-active {
+  background: var(--color-charcoal);
+  color: var(--color-parchment);
+  border-color: var(--color-charcoal);
+}
+
+/* ─── Input Fields ─── */
+.input-field {
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  color: var(--color-charcoal);
+  transition: all 300ms var(--ease-soft);
+}
+.input-field::placeholder {
+  color: var(--color-warm-gray-light);
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-sand);
+  box-shadow: 0 0 0 3px rgba(196, 164, 124, 0.12);
+}
+
+/* ─── Section Labels ───
+   Small uppercase tracking labels above headings. */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-warm-gray-light);
+}
+
+/* ─── Quote Block ─── */
+.quote-block {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--color-sand-light);
+}
+.quote-block p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--color-charcoal);
+}
+.quote-block cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.8125rem;
+  color: var(--color-warm-gray);
+}
+
+/* ─── Instructional Step ───
+   Numbered step with title and description. */
+.step-card {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--color-cream);
+  border-radius: 1rem;
+  transition: all 500ms var(--ease-soft);
+}
+.step-card:hover {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+.step-number {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: white;
+}
+
+/* ─── Testimonial Card ─── */
+.testimonial-card {
+  background: var(--color-cream);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  position: relative;
+}
+.testimonial-card::before {
+  content: '\201C';
+  position: absolute;
+  top: 1.25rem;
+  left: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--color-sand-light);
+  opacity: 0.6;
+}
+
+/* ─── Blog / Game Card ─── */
+.blog-card {
+  background: var(--color-parchment);
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: all 500ms var(--ease-soft);
+}
+.blog-card:hover {
+  border-color: var(--color-sand-light);
+  box-shadow: var(--shadow-lifted);
+  transform: translateY(-4px);
+}
+.blog-card-image {
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.blog-card-body {
+  padding: 1.5rem;
+}
+
+/* ─── Product Tile ─── */
+.product-tile {
+  background: var(--color-parchment);
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: all 500ms var(--ease-soft);
+}
+.product-tile:hover {
+  border-color: var(--color-sand-light);
+  box-shadow: var(--shadow-lifted);
+  transform: translateY(-4px);
+}
+.product-tile-image {
+  aspect-ratio: 4 / 3;
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  transition: background 500ms var(--ease-soft);
+}
+.product-tile:hover .product-tile-image {
+  background: var(--color-oat);
+}
+.product-tile-body {
+  padding: 1.5rem 1.5rem 2rem;
+}
+
+/* ─── Age Timeline Card ─── */
+.timeline-card {
+  position: relative;
+  padding: 2rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  transition: background 500ms var(--ease-soft);
+}
+.timeline-card:last-child {
+  border-bottom: none;
+}
+.timeline-card:hover {
+  background: rgba(250, 247, 242, 0.5);
+}
+
+/* ─── Email Signup Form ─── */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .signup-form {
+    flex-direction: row;
+  }
+}
+.signup-form input {
+  flex: 1;
+}
+
+
+/* ══════════════════════════════════════════════════
+   ANIMATION UTILITIES
+   ══════════════════════════════════════════════════ */
+
+/* ─── Gentle float (for decorative elements) ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float 4s var(--ease-soft) infinite;
+}
+
+/* ─── Slow spin for decorative circles ─── */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* ─── Gentle pulse for dots ─── */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 3s var(--ease-soft) infinite;
+}
+
+/* ─── Bobbing motion (playful, for hero elements) ─── */
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-4px) rotate(1deg); }
+  66% { transform: translateY(2px) rotate(-0.5deg); }
+}
+.animate-bob {
+  animation: bob 5s var(--ease-soft) infinite;
 }

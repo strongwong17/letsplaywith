@@ -1,0 +1,247 @@
+/* ══════════════════════════════════════════════════════════════════════
+   DIRECTION 2: PLAY SYSTEM
+   ══════════════════════════════════════════════════════════════════════
+
+   CONCEPT:
+   "Color as language. Each color means something."
+
+   The boldest direction. Color is used systematically — each hue
+   maps to a play category, age group, or interaction type. The
+   design feels like a well-designed toy SYSTEM, not a lifestyle
+   brand. Clean, modular, color-coded.
+
+   MOOD:
+   LEGO branding × Swiss design × Japanese stationery × Muji × Hay
+   Think: white grid, bright color-coded modules, systematic joy.
+
+   KEY SHIFT FROM CURRENT:
+   - Background goes lighter/cleaner (almost white) so colors pop
+   - 5 system colors, each with semantic meaning
+   - Typography becomes geometric and bold
+   - Cards become "modules" with color-coded headers
+   - Much more visual energy — controlled but confident
+
+   PARENT / CHILD BALANCE: 55/45
+   ══════════════════════════════════════════════════════════════════════ */
+
+@theme inline {
+  /* ─── Foundation ───
+     Clean, near-white. The "blank canvas" lets system colors shine.
+     Slightly warm — not clinical. Think white paper, not white plastic. */
+  --color-canvas: #F8F6F3;
+  --color-white: #FFFFFF;
+  --color-shell: #F0EDEA;
+  --color-wash: #E8E4DF;
+
+  /* ─── Text & Neutrals ───
+     Slightly cool-warm charcoal. More "ink" than "earth." */
+  --color-ink: #1E1E24;
+  --color-ink-soft: #3A3A42;
+  --color-gray: #6B6E78;
+  --color-gray-light: #9B9DA6;
+  --color-gray-pale: #C8C9CE;
+
+  /* ─── Borders ─── */
+  --color-border: #E0DDD8;
+  --color-border-light: #EDEBE8;
+
+  /* ═══════════════════════════════════
+     THE PLAY SYSTEM COLORS
+     5 colors, each with semantic meaning.
+     ═══════════════════════════════════ */
+
+  /* ─── BUILD (Coral Red) ───
+     Physical play, construction, motor skills.
+     The "active" color. Used for primary CTAs too. */
+  --color-build: #E8735A;
+  --color-build-light: #F4A898;
+  --color-build-pale: #FDE8E2;
+  --color-build-deep: #C4563C;
+
+  /* ─── EXPLORE (Green) ───
+     Discovery, outdoor play, nature, science.
+     The "growth" color. */
+  --color-explore: #4DAA6E;
+  --color-explore-light: #8ECBA5;
+  --color-explore-pale: #E0F2E6;
+  --color-explore-deep: #3A8A56;
+
+  /* ─── IMAGINE (Amber) ───
+     Creative play, pretend, storytelling.
+     The "spark" color. */
+  --color-imagine: #E5A84B;
+  --color-imagine-light: #F0CC8E;
+  --color-imagine-pale: #FDF3DE;
+  --color-imagine-deep: #C48A2E;
+
+  /* ─── THINK (Blue) ───
+     Puzzles, problem-solving, spatial reasoning.
+     The "focus" color. */
+  --color-think: #5B8BC4;
+  --color-think-light: #9BBADE;
+  --color-think-pale: #E2EDF8;
+  --color-think-deep: #4070A8;
+
+  /* ─── EXPRESS (Purple) ───
+     Art, music, emotional expression, social play.
+     The "create" color. */
+  --color-express: #8B6DB5;
+  --color-express-light: #B9A4D4;
+  --color-express-pale: #EEEAF6;
+  --color-express-deep: #6E5098;
+
+  /* ─── Typography ─── */
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-dm-sans);
+
+  /* ─── Shadows ─── */
+  --shadow-xs: 0 1px 3px rgba(30, 30, 36, 0.04);
+  --shadow-sm: 0 2px 8px -1px rgba(30, 30, 36, 0.06);
+  --shadow-md: 0 4px 14px -3px rgba(30, 30, 36, 0.08);
+  --shadow-lg: 0 8px 28px -4px rgba(30, 30, 36, 0.11);
+  --shadow-xl: 0 16px 48px -8px rgba(30, 30, 36, 0.15);
+
+  /* ─── Color-tinted shadows for system colors ─── */
+  --shadow-build: 0 4px 20px -4px rgba(232, 115, 90, 0.35);
+  --shadow-explore: 0 4px 20px -4px rgba(77, 170, 110, 0.35);
+  --shadow-imagine: 0 4px 20px -4px rgba(229, 168, 75, 0.35);
+  --shadow-think: 0 4px 20px -4px rgba(91, 139, 196, 0.35);
+  --shadow-express: 0 4px 20px -4px rgba(139, 109, 181, 0.35);
+}
+
+/* ══════════════════════════════════════
+   TYPOGRAPHY
+   ══════════════════════════════════════
+
+   Fonts:
+   - Display: Space Grotesk (500-700)
+     Geometric, modern, slightly technical. Feels "designed" and
+     intentional. Has character without being playful — the SYSTEM
+     provides the playfulness, not the typography.
+
+   - Body: DM Sans (400-500)
+     Clean geometric sans. Neutral, highly readable, modern.
+     Doesn't compete with the color system for attention.
+
+   KEY CHANGE: Replace both current fonts.
+   This direction wants typography to be QUIET so color can be LOUD.
+   Space Grotesk is bold and structured, not decorative.
+
+   ── Scale ──
+   Hero:       Space Grotesk 700, clamp(2.5rem, 5vw, 4.5rem), tracking-tight
+   Section:    Space Grotesk 700, clamp(1.75rem, 3.5vw, 3rem), tracking-tight
+   Card title: Space Grotesk 600, text-lg md:text-xl
+   Body:       DM Sans 400, text-base, leading-relaxed
+   Label:      DM Sans 500, text-[11px], tracking-[0.2em], uppercase
+   Button:     DM Sans 600, text-[13px], tracking-wide
+   System tag: Space Grotesk 600, text-[12px], uppercase
+*/
+
+/* ══════════════════════════════════════
+   THE COLOR CODE — HOW COLORS MAP
+   ══════════════════════════════════════
+
+   PLAY CATEGORIES:
+   - BUILD (coral):    fort-building, stacking, construction, motor
+   - EXPLORE (green):  outdoor play, nature, science experiments
+   - IMAGINE (amber):  pretend play, storytelling, roleplay
+   - THINK (blue):     puzzles, spatial reasoning, problem-solving
+   - EXPRESS (purple):  art, music, dance, social-emotional
+
+   AGE GROUPS:
+   - 0–1 years:  explore (green)  — sensory discovery
+   - 1–2 years:  build (coral)    — stacking, constructing
+   - 2–4 years:  imagine (amber)  — pretend worlds
+   - 4–6 years:  think (blue)     — complexity, planning
+   - 6–8 years:  express (purple) — self-expression, design
+
+   PRODUCT SETS:
+   - Starter Set:     build (coral) primary
+   - Extended System: think (blue) primary
+   - Expansion Pack:  explore (green) primary
+*/
+
+/* ══════════════════════════════════════
+   COLOR APPLICATION
+   ══════════════════════════════════════
+
+   HERO:
+   - Background: canvas (clean warm white)
+   - Headline: ink (dark), ONE word highlighted with build (coral)
+   - Subtext: gray
+   - CTA primary: bg-build text-white → hover: shadow-build
+   - CTA secondary: border-border → hover: bg-ink text-white
+   - Illustration: system colors at 60-90% opacity (bolder than current)
+   - Decorative: colored dots or blocks floating, each a system color
+
+   CARDS (Product):
+   - Background: white
+   - Border: border → hover: border-{system-color}
+   - Top accent: 4px colored bar or colored icon area
+   - Shadow: shadow-sm → hover: shadow-lg
+   - Category indicator: small colored dot + label
+   - Price: ink, bold
+
+   CARDS (Game/Activity):
+   - Background: {system-color}-pale (full card tint)
+   - Left border or top bar: {system-color} solid
+   - Icon: white circle with colored icon
+   - Age badge: bg-white text-{system-color} rounded-full
+   - Difficulty: 1-3 filled dots in system color
+
+   BUTTONS:
+   - Primary: bg-build text-white rounded-xl (not full pill — more "block-like")
+   - Secondary: bg-white border-border rounded-xl → hover: border-ink
+   - System buttons: bg-{color} text-white (used in context)
+   - All buttons use rounded-xl (not rounded-full) for a more modular feel
+
+   SECTIONS:
+   - Alternate between: canvas / white
+   - Section headers can have a colored left-border accent (4px)
+   - Feature sections: white with colored accent elements
+   - No colored full-width backgrounds — color lives in ELEMENTS, not WALLS
+
+   GAME LIBRARY:
+   - Filter bar: horizontal scroll of system-color chips
+   - Active chip: bg-{color} text-white
+   - Inactive chip: bg-white border-border text-gray
+   - Grid of cards, each tinted with its category color
+   - Sort by: age (green→coral→amber→blue→purple progression)
+   - Visual result: a rainbow-systematic grid that feels organized + joyful
+*/
+
+/* ══════════════════════════════════════
+   DESIGN PRINCIPLES
+   ══════════════════════════════════════
+
+   1. "COLOR = INFORMATION"
+      - Every color communicates something specific
+      - Coral isn't decorative — it means BUILD
+      - Blue isn't random — it means THINK
+      - This gives the design a systematic intelligence that parents respect
+        and a visual variety that kids love
+
+   2. "THE WHITE GRID"
+      - Canvas/white backgrounds everywhere
+      - Color appears INSIDE modules, cards, badges, buttons
+      - Think: white pegboard with colorful pieces
+      - The clean frame makes the colors pop without chaos
+
+   3. "BLOCKS, NOT PILLS"
+      - Use rounded-xl (not rounded-full) for most interactive elements
+      - Cards, buttons, badges feel like building blocks
+      - This reinforces the "modular system" concept visually
+      - Exception: avatar circles, dots, small indicators stay round
+
+   4. "CONSISTENT COLOR GRAMMAR"
+      - Every page uses the same color-meaning mapping
+      - A user learns: coral = build activities
+      - Over time, colors become navigation shortcuts
+      - The system teaches itself
+
+   5. "BOLD BUT ORDERED"
+      - More color than Direction 1 or 3
+      - But always within a grid, always systematic
+      - Never random, never chaotic
+      - Joy through order — like a well-organized toy shelf
+*/
